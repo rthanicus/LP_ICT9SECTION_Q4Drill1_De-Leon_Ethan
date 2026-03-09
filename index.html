@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Electricity Consumption Classifier</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f4f4f8;
+    margin:40px;
+}
+
+/* Title */
+.title{
+    background:#6b5fb5;
+    color:white;
+    padding:15px;
+    font-size:24px;
+    text-align:center;
+    border-radius:10px;
+    margin-bottom:30px;
+}
+
+/* Layout */
+.wrapper{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+}
+
+/* Table */
+table{
+    border-collapse:collapse;
+    width:500px;
+    background:white;
+    box-shadow:0px 3px 10px rgba(0,0,0,0.2);
+}
+
+th{
+    background:#e5d4b8;
+}
+
+th, td{
+    border:1px solid #333;
+    padding:12px;
+    text-align:center;
+}
+
+/* Classifier Card */
+.container{
+    background:white;
+    width:300px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0px 3px 15px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.container h2{
+    margin-top:0;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:95%;
+    padding:10px;
+    background:#f4b400;
+    border:none;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e09b00;
+}
+
+/* Result box */
+.result{
+    margin-top:15px;
+    padding:10px;
+    background:#f2f2f2;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">
+DRILL 1: ELECTRICITY CONSUMPTION CLASSIFIER
+</div>
+
+<div class="wrapper">
+
+<!-- TABLE -->
+<table>
+<tr>
+<th>Category</th>
+<th>Usage (kWh)</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>Lifeline Consumer</td>
+<td>0 – 100</td>
+<td>Discounted electricity rates</td>
+</tr>
+
+<tr>
+<td>Low Consumption</td>
+<td>101 – 200</td>
+<td>Normal residential rate</td>
+</tr>
+
+<tr>
+<td>Average Consumption</td>
+<td>201 – 300</td>
+<td>Typical electricity usage</td>
+</tr>
+
+<tr>
+<td>High Consumption</td>
+<td>301 – 500</td>
+<td>Higher electricity usage</td>
+</tr>
+
+<tr>
+<td>Very High Consumption</td>
+<td>Above 500</td>
+<td>Heavy electricity users</td>
+</tr>
+
+</table>
+
+
+<!-- CLASSIFIER -->
+<div class="container">
+
+<h2>Electricity Consumption Classifier</h2>
+
+<p><b>kWh</b></p>
+
+<input type="number" id="kwh" placeholder="Input kilowatt per hour">
+
+<button onclick="classify()">Consumption Classification</button>
+
+<div id="result" class="result"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function classify(){
+
+let kwh = parseFloat(document.getElementById("kwh").value);
+let resultText = "";
+
+if(isNaN(kwh)){
+    resultText = "Please enter electricity consumption.";
+}
+else if(kwh >= 0 && kwh <= 100){
+    resultText = "Lifeline Consumer: Discounted electricity rates.";
+}
+else if(kwh <= 200){
+    resultText = "Low Consumption: Normal residential rate.";
+}
+else if(kwh <= 300){
+    resultText = "Average Consumption: Typical electricity usage.";
+}
+else if(kwh <= 500){
+    resultText = "High Consumption: Higher electricity usage.";
+}
+else{
+    resultText = "Very High Consumption: Heavy electricity users.";
+}
+
+document.getElementById("result").innerText = resultText;
+
+}
+
+</script>
+
+</body>
+</html>
